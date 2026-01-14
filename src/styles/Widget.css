@@ -1,0 +1,376 @@
+.widget {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s ease;
+}
+
+.widget.dragging {
+  opacity: 0.7;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Widget Header */
+.widget-header {
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.widget-header h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.widget-header span {
+  font-size: 1.5rem;
+  margin-left: 0.5rem;
+}
+
+/* Weather Widget */
+.weather-widget .widget-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* News Widget */
+.news-widget .widget-header {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+/* Stocks Widget */
+.stocks-widget .widget-header {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: #1a202c;
+}
+
+.stocks-widget .widget-header h2 {
+  color: #1a202c;
+}
+
+/* Widget Content */
+.widget-content {
+  padding: 1.5rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.widget-loading,
+.widget-placeholder {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  color: #718096;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  flex: 1;
+}
+
+.widget-loading {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Weather Widget Content */
+.weather-widget .location {
+  font-size: 0.95rem;
+  color: #718096;
+  margin-bottom: 1rem;
+}
+
+.weather-widget .temp-display {
+  text-align: center;
+  margin: 1.5rem 0;
+}
+
+.weather-widget .temp {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #667eea;
+  display: block;
+}
+
+.weather-widget .condition {
+  font-size: 1.1rem;
+  color: #4a5568;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.weather-widget .weather-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.weather-widget .detail {
+  display: flex;
+  justify-content: space-between;
+}
+
+.weather-widget .detail .label {
+  color: #718096;
+  font-size: 0.9rem;
+}
+
+.weather-widget .detail .value {
+  font-weight: 600;
+  color: #2d3748;
+}
+
+/* News Widget Content */
+.news-widget .news-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.news-widget .news-item {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.news-widget .news-item:last-child {
+  border-bottom: none;
+}
+
+.news-widget .news-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.news-widget .news-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: #718096;
+}
+
+.news-widget .source {
+  font-weight: 500;
+  color: #f5576c;
+}
+
+.news-widget .timestamp {
+  white-space: nowrap;
+}
+
+/* Stocks Widget Content */
+.stocks-widget .stocks-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.stocks-widget .stocks-table thead {
+  background: #f7fafc;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.stocks-widget .stocks-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: #4a5568;
+  font-size: 0.9rem;
+}
+
+.stocks-widget .stocks-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.95rem;
+}
+
+.stocks-widget .stocks-table tbody tr:hover {
+  background: #f7fafc;
+}
+
+.stocks-widget .stock-symbol {
+  color: #2d3748;
+  font-weight: 600;
+  min-width: 60px;
+}
+
+.stocks-widget .stock-price {
+  color: #2d3748;
+  font-weight: 500;
+}
+
+.stocks-widget .stock-change {
+  text-align: right;
+}
+
+.stocks-widget .stock-change.positive {
+  color: #22863a;
+}
+
+.stocks-widget .stock-change.negative {
+  color: #cb2431;
+}
+
+.stocks-widget .stock-change .change-value {
+  font-weight: 600;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .widget {
+    background: #2d3748;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  .widget-content {
+    color: #e2e8f0;
+  }
+
+  .widget-loading,
+  .widget-placeholder {
+    color: #a0aec0;
+  }
+
+  .weather-widget .condition,
+  .weather-widget .weather-details .label {
+    color: #cbd5e0;
+  }
+
+  .weather-widget .detail .value {
+    color: #e2e8f0;
+  }
+
+  .weather-widget .temp {
+    color: #90cdf4;
+  }
+
+  .weather-widget .weather-details {
+    border-top-color: #4a5568;
+  }
+
+  .news-widget .news-item {
+    border-bottom-color: #4a5568;
+  }
+
+  .news-widget .news-title {
+    color: #e2e8f0;
+  }
+
+  .news-widget .news-meta {
+    color: #a0aec0;
+  }
+
+  .news-widget .source {
+    color: #fc8181;
+  }
+
+  .stocks-widget .stocks-table thead {
+    background: #4a5568;
+  }
+
+  .stocks-widget .stocks-table th {
+    color: #cbd5e0;
+    border-bottom-color: #4a5568;
+  }
+
+  .stocks-widget .stocks-table td {
+    border-bottom-color: #4a5568;
+    color: #e2e8f0;
+  }
+
+  .stocks-widget .stocks-table tbody tr:hover {
+    background: #4a5568;
+  }
+
+  .stocks-widget .stock-symbol,
+  .stocks-widget .stock-price {
+    color: #e2e8f0;
+  }
+
+  .stocks-widget .stock-change.positive {
+    color: #68d391;
+  }
+
+  .stocks-widget .stock-change.negative {
+    color: #fc8181;
+  }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .widget-header {
+    padding: 1rem;
+  }
+
+  .widget-header h2 {
+    font-size: 1.1rem;
+  }
+
+  .widget-content {
+    padding: 1rem;
+  }
+
+  .weather-widget .temp {
+    font-size: 2.5rem;
+  }
+
+  .weather-widget .weather-details {
+    gap: 0.75rem;
+  }
+
+  .news-widget .news-list {
+    gap: 1rem;
+  }
+
+  .news-widget .news-item {
+    padding-bottom: 1rem;
+  }
+
+  .news-widget .news-meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stocks-widget .stocks-table {
+    font-size: 0.9rem;
+  }
+
+  .stocks-widget .stocks-table th,
+  .stocks-widget .stocks-table td {
+    padding: 0.75rem;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .widget {
+    page-break-inside: avoid;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  .widget-loading {
+    display: none;
+  }
+}
